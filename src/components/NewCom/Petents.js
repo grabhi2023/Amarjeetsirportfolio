@@ -21,8 +21,8 @@ const international = [
 ];
 
 const groups = [
-  { heading: 'National Patents (India)', label: 'Application No.', items: national },
-  { heading: 'International Design Patents (United Kingdom)', label: 'Design No.', items: international },
+  { heading: 'National patents (India)', label: 'Application No.', items: national },
+  { heading: 'UK registered designs', label: 'Design No.', items: international },
 ];
 
 function PdfModal({ patent, onClose }) {
@@ -79,18 +79,16 @@ export default function CardSpotlightPatents() {
   const [close] = useState(() => () => setSelected(null));
 
   return (
-    <div className="space-y-14 sm:space-y-20">
+    <div className="wrap section space-y-14">
+      <h1 className="title">Patents</h1>
       {groups.map((group) => (
         <section key={group.heading}>
-          <div className="mb-6 flex items-end justify-between gap-4 border-b-2 border-blue-900 pb-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{group.heading}</h2>
-            <span className="shrink-0 text-sm text-slate-600">{group.items.length} patents</span>
-          </div>
+          <h2 className="title">{group.heading}</h2>
 
           <ul className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
             {group.items.map((patent) => (
-              <li key={patent.number} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-800 sm:p-6">
-                <h3 className="text-base font-semibold leading-snug text-slate-900 sm:text-lg">{patent.title}</h3>
+              <li key={patent.number} className="card flex flex-col">
+                <h3 className="text-lg font-bold leading-snug">{patent.title}</h3>
                 <p className="mt-3 break-words text-sm text-slate-600">
                   {group.label} <span className="font-semibold text-slate-900">{patent.number}</span>
                 </p>
@@ -103,7 +101,7 @@ export default function CardSpotlightPatents() {
                     <span />
                   )}
                   {patent.pdf && (
-                    <button onClick={() => setSelected(patent)} className="rounded-lg bg-blue-900 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900">
+                    <button onClick={() => setSelected(patent)} className="btn">
                       View certificate
                     </button>
                   )}

@@ -19,6 +19,7 @@ const recognitions = [
 export default function ScholarshipsRecognitions() {
   return (
     <div className="wrap section space-y-12">
+      <h1 className="title">Achievements and recognitions</h1>
       {[
         ['Scholarships and fellowships', fellowships],
         ['Professional recognitions', recognitions],
