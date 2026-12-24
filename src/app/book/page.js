@@ -29,14 +29,9 @@ export const metadata = {
 
 export default function BooksPage() {
   return (
-    <main className="space-y-16 bg-white px-4 sm:px-6 lg:px-8 py-8">
-      <section>
-        <CardSpotlightBooks />
-      </section>
-      <section>
-        
-        <CardSpotlightPublications />
-      </section>
-    </main>
+    <>
+      <CardSpotlightPublications />
+      <CardSpotlightBooks />
+    </>
   );
 }

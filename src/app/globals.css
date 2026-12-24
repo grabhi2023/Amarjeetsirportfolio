@@ -1,140 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: "Source Sans 3", Arial, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-slate-50 font-sans text-slate-800 antialiased; }
+  h1, h2, h3 { @apply font-serif; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #fdfcfc;
-    --foreground: #ededed;
-  }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-12 sm:py-16 lg:py-20; }
+  .title { @apply mb-8 border-b-2 border-blue-900 pb-3 text-2xl font-bold text-slate-900 sm:text-3xl; }
+  .card { @apply rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-800 sm:p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-blue-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.slick-prev,
-.slick-next {
-  width: 50px !important;
-  height: 50px !important;
-  z-index: 20;
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  border-radius: 50%; /* perfect circle */
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-}
-
-
-
-.slick-prev:before,
-.slick-next:before {
-  font-size: 34px !important;
-  color: #2563EB !important; 
-  opacity: 0.85;
-  transition: opacity 0.3s ease;
-}
-
-
-.slick-prev:hover,
-.slick-next:hover {
-  background-color: #2563EB !important;
-  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
-}
-
-.slick-prev:hover:before,
-.slick-next:hover:before {
-  color: white !important;
-  opacity: 1;
-}
-
-.slick-prev {
-  left: 12px !important;
-}
-
-.slick-next {
-  right: 12px !important;
-}
-
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-
-.hide-scrollbar {
-  -ms-overflow-style: none;  
-  scrollbar-width: none;  
-}
-
-@theme inline {
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
-}
- 
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
-  }
-}
-
-@theme inline {
-  --animate-meteor-effect: meteor 5s linear infinite;
-  
-  @keyframes meteor {
-    0% {
-      transform: rotate(215deg) translateX(0);
-      opacity: 1;
-    }
-    70% {
-      opacity: 1;
-    }
-    100% {
-      transform: rotate(215deg) translateX(-500px);
-      opacity: 0;
-    }
-  }
-}
-
+.slick-prev, .slick-next { width: 44px !important; height: 44px !important; z-index: 20; background: #fff !important; border-radius: 50%; }
+.slick-prev:before, .slick-next:before { font-size: 30px !important; color: #1e3a8a !important; }
+.slick-prev { left: 12px !important; }
+.slick-next { right: 12px !important; }
+.hide-scrollbar { scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (max-width: 767px) {
-  .slick-prev,
-  .slick-next {
-    top: unset !important;
-    bottom: -40px !important; 
-    z-index: 10;
-  }
-
-  .slick-prev {
-    left: 25% !important;
-  }
-
-  .slick-next {
-    right: 25% !important;
-  }
+  .slick-prev, .slick-next { top: unset !important; bottom: -52px !important; }
+  .slick-prev { left: 25% !important; }
+  .slick-next { right: 25% !important; }
 }
-
-html {
-  transition: background-color 0.3s ease, color 0.3s ease;
-   scroll-behavior: smooth;
-}
-
-
